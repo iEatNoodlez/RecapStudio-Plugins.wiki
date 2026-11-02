@@ -1,0 +1,107 @@
+**Post to YouTube** (a plugin from Recap Studio's plugin list) posts a project's video and its Shorts to your YouTube channel. Google only lets a program upload to a channel through an *OAuth client* of its own, so you make one, once. It's free and takes about 15 minutes.
+
+**You need:**
+- a Google account with a YouTube channel
+- Recap Studio with **Post to YouTube** installed (Settings → Plugins)
+
+> Google's console changes now and then. If a button has moved, look for the name in **bold**; the steps stay the same.
+
+## 1. Make a Google Cloud project
+
+1. Open [console.cloud.google.com](https://console.cloud.google.com) and sign in with the Google account that has your channel. The first time, Google asks you to accept its terms.
+2. Open the project picker at the top, choose **New project**, name it (for example *Recap Studio*; only you see it) and **Create**.
+3. Make sure the new project is the one selected at the top.
+
+## 2. Turn on the YouTube Data API v3
+
+1. Menu → **APIs & Services** → **Library**.
+2. Search for **YouTube Data API v3**, open it and press **Enable**.
+
+## 3. Set up its sign-in
+
+1. Menu → **Google Auth Platform** → **Get started**. (In older consoles it's APIs & Services → **OAuth consent screen**.)
+2. **App information:** an app name and your email as the support email. The name is what Google's sign-in page shows you later, for example *Recap Studio (mine)*.
+3. **Audience:** choose **External**.
+4. **Contact information:** your email.
+5. Agree to Google's user data policy and press **Create**.
+
+## 4. Publish it
+
+Google Auth Platform → **Audience** → **Publish app** → **Confirm**. Its status becomes **In production**.
+
+**Why:** an app left in **Testing** is signed out by Google every 7 days, and posting stops until you connect again.
+
+You don't need Google to verify the app for your own use. When you sign in (step 7), Google warns that the app isn't verified; it's your own, so you go on.
+
+## 5. Make the OAuth client
+
+1. Google Auth Platform → **Clients** → **Create client**.
+2. **Application type:** **Desktop app**. Give it any name, then **Create**.
+3. Press **Download JSON**.
+
+The full client secret is only shown now. If you miss it, add a new secret to the client, or make a new client.
+
+The file is your app's key, not your Google password, but keep it to yourself.
+
+## 6. Add it to Recap Studio
+
+1. Open **Settings → YouTube** and press **Add the client's JSON file…**. Pick the file you downloaded.
+   - Or paste the **Client ID** and **Client secret** and press **Save**.
+2. Settings then shows *OAuth client: 1234…*.
+
+**Playlists and subtitles?** Tick **Also allow playlists and subtitles** before you connect. Recap Studio then asks Google for permission to manage your videos, playlists and captions.
+
+## 7. Connect your channel
+
+1. Press **Connect your channel**. Your browser opens on Google's sign-in page.
+2. Choose your Google account. If it has more than one channel (Brand Accounts), choose the one to post to.
+3. When Google says **"Google hasn't verified this app"**, press **Advanced**, then **Go to *your app's name* (unsafe)**. It's the app you made in step 3.
+4. Tick the permissions it asks for, then **Continue**:
+   - upload YouTube videos
+   - see your YouTube account
+   - with playlists and subtitles: manage your YouTube videos
+5. The page says *Connected to …: you can close this tab*, and Settings shows *Connected: your channel*.
+
+Recap Studio never sees your password. Google sends the answer to a one-time address on your own PC (`127.0.0.1`).
+
+## 8. Making videos public: YouTube's audit
+
+**Until your Google project passes YouTube's API compliance audit, YouTube keeps every video uploaded through it private ("locked as private"), whatever privacy you choose.** That applies to every project made since July 2020 ([Google's documentation](https://developers.google.com/youtube/v3/docs/videos/insert)).
+
+To lift it, apply once with the **YouTube API Services – Audit and Quota Extension Form**: [support.google.com/youtube/contact/yt_api_form](https://support.google.com/youtube/contact/yt_api_form).
+- **What it asks:** about you, your API client, and how it uses YouTube's API. Answer for what this is: Recap Studio, used to post your own recaps to your own channel.
+- **More quota:** the same form is where you ask for more daily uploads.
+- **Who decides:** Google reviews it, and it can take a while.
+
+Until then, posting still works for private videos.
+
+## Limits to know
+
+- **Daily quota:** a Google project gets 10,000 units a day.
+  - An upload takes most of that: about **6 uploads a day**.
+  - Subtitles take 400 units, and adding to a playlist 50.
+  - When it runs out, Post to YouTube stops with a note and carries on by itself after the reset (midnight Pacific time), while Recap Studio is open. A recap with many Shorts can take a few days.
+- **Custom thumbnails** only work for a verified channel ([youtube.com/verify](https://www.youtube.com/verify), with a phone number). Otherwise the video is posted without one and the job says so.
+- **Shorts** are posted only for portrait projects. A landscape video's Shorts would be ordinary videos to YouTube.
+- **Age restriction** can't be set through YouTube's API. For a YouTube-safe project: post it as Private, set the age restriction in YouTube Studio, then publish.
+
+## When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| **Error 400: redirect_uri_mismatch** | The client isn't a **Desktop app** client. Make one (step 5) and add it again. |
+| **Error 403: access_denied**, or *"has not completed the Google verification process"* | The app is still in Testing and your account isn't a test user. Publish it (step 4), then connect again. |
+| *Connect the channel again* after about a week | It was in Testing when you connected. Publish it (step 4), then connect again. |
+| *That Google account has no YouTube channel yet* | Make the channel on youtube.com first, or choose the right account or Brand Account when you connect. |
+| Videos stay private | That's the audit (step 8). |
+| *YouTube's daily limit is used up* | Wait for the reset; Post to YouTube carries on by itself while Recap Studio is open. |
+| *Subtitles and playlists need the wider permission* | Tick **Also allow playlists and subtitles** in Settings → YouTube, then **Connect your channel** again. |
+| *Thumbnail not set* | Verify your channel (see Limits). |
+
+## What Recap Studio keeps
+
+It keeps two things, only on your PC, in `data\plugin-data\youtube-post\`, and never your Google password:
+- your client ID and secret, in `client.json`
+- the sign-in's refresh token, in `token.json`
+
+**Disconnect** (Settings → YouTube) deletes the token and asks Google to revoke it. You can also take the access back in your Google Account → **Security** → **Your connections to third-party apps & services**.
