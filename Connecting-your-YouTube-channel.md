@@ -39,12 +39,25 @@
    - **Why not Internal?** Internal is only for accounts in an organization (a company's or school's Google Workspace). A personal Google account has none, so Google doesn't offer it.
    - **External doesn't make it public.** Only someone with your client file (step 5) can use the app, and that file stays on your PC.
    - **If your channel's account is in a Workspace organization,** Internal works too, and step 4 isn't needed.
+
+   ![Audience: Internal and External, with External chosen](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/06-audience-external.png)
 4. **Contact information:** your email.
 5. Agree to Google's user data policy and press **Create**.
 
 ## 4. Publish it
 
-Google Auth Platform → **Audience** → **Publish app** → **Confirm**. Its status becomes **In production**.
+Google only publishes an app whose **Branding** page has a home page, a privacy policy and the domain they're on. Until then, **Publish app** is greyed out: *"To publish your app, you must complete your configuration on the Branding page."*
+
+![Audience in Testing, with Publish app greyed out](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/07-publish-needs-branding.png)
+
+1. Google Auth Platform → **Branding**. Under **App domain**:
+   - **Application home page:** `https://github.com/iEatNoodlez/RecapStudio-Plugins`
+   - **Application privacy policy link:** `https://github.com/iEatNoodlez/RecapStudio-Plugins/wiki/Post-to-YouTube-privacy` (the plugin's [privacy policy](Post-to-YouTube-privacy), true for everyone who uses it)
+   - **Application terms of service link:** leave it empty.
+2. **Authorized domains** → **Add domain** → `github.com`.
+3. Leave **App logo** empty: a logo means Google has to verify the app first.
+4. Press **Save**.
+5. **Audience** → **Publish app** → **Confirm**. Its status becomes **In production**.
 
 **Why:** an app left in **Testing** is signed out by Google every 7 days, and posting stops until you connect again.
 
