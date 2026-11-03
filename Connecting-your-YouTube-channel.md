@@ -71,7 +71,13 @@ You don't need Google to verify the app for your own use. When you sign in (step
 ## 5. Make the OAuth client
 
 1. Google Auth Platform → **Clients** → **Create client**.
-2. **Application type:** **Desktop app**. Give it any name, then **Create**.
+
+   ![Clients, with no OAuth clients yet and Create client at the top](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/10-clients.png)
+
+2. **Application type:** **Desktop app**. Give it any name, leave **Use this client for an AI-powered agent** unticked, then **Create**.
+
+   ![Create OAuth client ID: Desktop app, named Recap Studio](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/11-create-client.png)
+
 3. Press **Download JSON**.
 
 The full client secret is only shown now. If you miss it, add a new secret to the client, or make a new client.
@@ -89,12 +95,18 @@ The file is your app's key, not your Google password, but keep it to yourself.
 ## 7. Connect your channel
 
 1. Press **Connect your channel**. Your browser opens on Google's sign-in page.
-2. Choose your Google account. If it has more than one channel (Brand Accounts), choose the one to post to.
+2. Choose the Google account your channel is on. A channel on a Brand Account: choose the Brand Account, not your own account.
 3. When Google says **"Google hasn't verified this app"**, press **Advanced**, then **Go to *your app's name* (unsafe)**. It's the app you made in step 3.
-4. Tick the permissions it asks for, then **Continue**:
-   - upload YouTube videos
-   - see your YouTube account
-   - with playlists and subtitles: manage your YouTube videos
+
+   ![Google hasn't verified this app, with Advanced open and Go to Recap Studio (unsafe) at the bottom](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/12-not-verified.png)
+
+4. Tick every permission it asks for, then **Continue**:
+   - **Manage your YouTube videos** (uploading);
+   - **View your YouTube account** (which channel it is);
+   - with playlists and subtitles, one more: editing your videos, playlists and captions.
+
+   ![Recap Studio wants access to your Google Account, with both permissions ticked](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/13-permissions.png)
+
 5. The page says *Connected to …: you can close this tab*, and Settings shows *Connected: your channel*.
 
 Recap Studio never sees your password. Google sends the answer to a one-time address on your own PC (`127.0.0.1`).
@@ -127,7 +139,8 @@ Until then, posting still works for private videos.
 | **Error 400: redirect_uri_mismatch** | The client isn't a **Desktop app** client. Make one (step 5) and add it again. |
 | **Error 403: access_denied**, or *"has not completed the Google verification process"* | The app is still in Testing and your account isn't a test user. Publish it (step 4), then connect again. |
 | *Connect the channel again* after about a week | It was in Testing when you connected. Publish it (step 4), then connect again. |
-| *That Google account has no YouTube channel yet* | Make the channel on youtube.com first, or choose the right account or Brand Account when you connect. |
+| *YouTube said: Unauthorized*, or *That Google account has no YouTube channel* | The account you picked has no channel. Connect again and pick the account the channel is on (a Brand Account, if that's where it is), or make the channel on youtube.com first. (Post to YouTube 1.0.0 said only *Unauthorized*.) |
+| *Turn on the YouTube Data API v3* | Step 2 wasn't finished: press **Enable** on the API's page, then connect again. |
 | Videos stay private | That's the audit (step 8). |
 | *YouTube's daily limit is used up* | Wait for the reset; Post to YouTube carries on by itself while Recap Studio is open. |
 | *Subtitles and playlists need the wider permission* | Tick **Also allow playlists and subtitles** in Settings → YouTube, then **Connect your channel** again. |
