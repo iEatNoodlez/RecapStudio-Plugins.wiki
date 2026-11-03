@@ -9,17 +9,28 @@
 ## 1. Make a Google Cloud project
 
 1. Open [console.cloud.google.com](https://console.cloud.google.com) and sign in with the Google account that has your channel. The first time, Google asks you to accept its terms.
-2. Open the project picker at the top, choose **New project**, name it (for example *Recap Studio*; only you see it) and **Create**.
+2. Open the project picker at the top and choose **New project**, or press **Create project** on [Manage resources](https://console.cloud.google.com/cloud-resource-manager). Name it (for example *Recap Studio*; only you see it) and **Create**.
 3. Make sure the new project is the one selected at the top.
+
+![Manage resources, with Create project at the top](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/01-create-project.png)
 
 ## 2. Turn on the YouTube Data API v3
 
-1. Menu → **APIs & Services** → **Library**.
-2. Search for **YouTube Data API v3**, open it and press **Enable**.
+1. Menu (☰, top left) → **APIs & Services** → **Library**.
+
+   ![The menu, with APIs & Services open](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/02-apis-and-services.png)
+
+2. Search for **YouTube Data API v3** and open it.
+
+   ![The API Library's search, with YouTube Data API v3 as the result](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/03-search-the-api.png)
+
+3. Press **Enable**.
+
+   ![YouTube Data API v3's page, with its Enable button](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/04-enable.png)
 
 ## 3. Set up its sign-in
 
-1. Menu → **Google Auth Platform** → **Get started**. (In older consoles it's APIs & Services → **OAuth consent screen**.)
+1. Menu → **APIs & Services** → **OAuth consent screen**. It opens **Google Auth Platform**: press **Get started**. (Some consoles also list Google Auth Platform in the menu itself.)
 2. **App information:** an app name and your email as the support email. The name is what Google's sign-in page shows you later, for example *Recap Studio (mine)*.
 3. **Audience:** choose **External**.
 4. **Contact information:** your email.
