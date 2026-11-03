@@ -31,8 +31,14 @@
 ## 3. Set up its sign-in
 
 1. Menu → **APIs & Services** → **OAuth consent screen**. It opens **Google Auth Platform**: press **Get started**. (Some consoles also list Google Auth Platform in the menu itself.)
+
+   ![Google Auth Platform's overview, not configured yet, with Get started](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/05-get-started.png)
+
 2. **App information:** an app name and your email as the support email. The name is what Google's sign-in page shows you later, for example *Recap Studio (mine)*.
 3. **Audience:** choose **External**.
+   - **Why not Internal?** Internal is only for accounts in an organization (a company's or school's Google Workspace). A personal Google account has none, so Google doesn't offer it.
+   - **External doesn't make it public.** Only someone with your client file (step 5) can use the app, and that file stays on your PC.
+   - **If your channel's account is in a Workspace organization,** Internal works too, and step 4 isn't needed.
 4. **Contact information:** your email.
 5. Agree to Google's user data policy and press **Create**.
 
