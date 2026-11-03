@@ -56,8 +56,13 @@ Google only publishes an app whose **Branding** page has a home page, a privacy 
    - **Application terms of service link:** leave it empty.
 2. **Authorized domains** → **Add domain** → `github.com`.
 3. Leave **App logo** empty: a logo means Google has to verify the app first.
-4. Press **Save**.
+4. Press **Save**. Google says *Branding changes saved!*
+
+   ![The Branding page filled in: the app's name, the home page and privacy policy links, and github.com as the authorized domain](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/08-branding.png)
+
 5. **Audience** → **Publish app** → **Confirm**. Its status becomes **In production**.
+
+   ![Audience, with the publishing status In production](https://raw.githubusercontent.com/wiki/iEatNoodlez/RecapStudio-Plugins/images/youtube/09-in-production.png)
 
 **Why:** an app left in **Testing** is signed out by Google every 7 days, and posting stops until you connect again.
 
